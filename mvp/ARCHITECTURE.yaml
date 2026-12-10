@@ -1,0 +1,209 @@
+spec:
+  name: Aetheris DOC MVP
+  version: 0.1.0
+  status: functional_mvp
+  audience: [Astra, Aetheris, human_operator]
+  objective: >-
+    Provide a live harness runtime that tracks AI agents as organizational workers,
+    tracks workflows as accountable inventory through WEOF, and exposes a C2 surface
+    so decision-makers can see what agents are doing, where they are positioned,
+    why they are doing it, what is blocked, and what human controls are available.
+
+canonical_doctrine:
+  DOC:
+    definition: Data Operations Center
+    role: live harness runtime and operational control plane
+    owns:
+      - organization topology
+      - agent registry
+      - agent runtime status
+      - agent organizational position
+      - agent locus snapshots
+      - workflow runtime integration
+      - operational event ingestion
+      - human control endpoints
+      - C2 data projection
+    does_not_own:
+      - hidden_chain_of_thought
+      - model_internal_reasoning
+
+  WEOF:
+    definition: Workflow Execution Orientation Framework
+    role: workflow tracking and governed movement engine
+    metaphor: logistics_and_inventory_tracking_for_workflows
+    owns:
+      - workflow tracking number
+      - workflow invoice
+      - first_middle_last_mile state
+      - line_items
+      - custody_and_assignment
+      - state transitions
+      - work ledger
+      - completion verification
+      - workflow closeout
+
+  C2:
+    definition: Command and Control visualization surface
+    role: stakeholder and decision-maker operational visibility
+    must_answer:
+      - where_is_each_agent
+      - what_is_each_agent_doing
+      - which_workflow_and_task_does_it_belong_to
+      - why_is_it_doing_that
+      - what_is_it_waiting_on
+      - what_is_blocked
+      - what_are_its_dependencies
+      - when_was_its_last_heartbeat
+      - is_it_making_progress
+      - what_can_a_human_pause_resume_or_redirect
+    observability_boundary:
+      expose:
+        - task
+        - current_action
+        - stated_operational_reason
+        - tools_or_resources_used
+        - artifacts_produced
+        - dependencies
+        - errors
+        - heartbeat
+        - progress
+        - blockers
+        - next_expected_transition
+      never_require:
+        - hidden_chain_of_thought
+
+primary_runtime_objects:
+  OrganizationNode:
+    purpose: organizational topology
+    fields: [id, name, node_type, parent_id]
+
+  Agent:
+    purpose: worker identity and current operational state
+    fields:
+      - id
+      - name
+      - role
+      - model
+      - runtime
+      - org_node_id
+      - state
+      - health
+      - heartbeat_at
+      - current_workflow_id
+      - current_work_item_id
+      - current_locus_id
+      - current_action
+      - reason
+      - blocker
+      - progress
+      - last_artifact
+      - next_transition
+      - dependencies
+      - capabilities
+      - authority_scope
+
+  Locus:
+    purpose: append-only operational position snapshot
+    dimensions:
+      organizational_locus: where the worker sits in the organization and its role/authority
+      workflow_locus: which workflow, mile, workflow state, and work item the worker occupies
+      work_locus: current action, reason, blocker, progress, dependencies, artifact, next transition
+    rule: material_position_change_creates_successor_locus
+
+  Workflow:
+    purpose: accountable inventory unit tracked by WEOF
+    primary_key_for_humans: workflow_tracking_number
+    machine_ids: [workflow_id, goal_id]
+    fields:
+      - title
+      - objective
+      - desired_end_state
+      - requester
+      - status
+      - current_mile
+      - current_locus_id
+      - priority
+      - risk
+      - completion_contract
+
+  WorkItem:
+    purpose: invoice line item / atomic required unit of work
+    lifecycle: [OPEN, IN_PROCESS, COMPLETED, VERIFIED, REWORK, BLOCKED]
+
+  LedgerEvent:
+    purpose: append-only evidence of workflow movement
+    properties:
+      - workflow_scoped_hash_chain
+      - event_type
+      - agent_id
+      - work_item_id
+      - mile
+      - state
+      - reason
+      - payload
+      - dtg
+
+  WorkflowInvoice:
+    purpose: human-readable operational reconciliation record
+    composition:
+      - workflow_identity
+      - first_middle_last_mile_state
+      - line_items
+      - work_balance
+      - current_custody
+      - event_timeline
+      - completion_test
+
+identity_model:
+  WTN: human_friendly_workflow_tracking_number
+  GID: goal_id
+  WID: workflow_execution_id
+  LID: locus_id
+  work_item_id: invoice_line_item_id
+
+miles:
+  FIRST:
+    purpose: receive_identify_orient_bound_manifest
+    states: [RECEIVED, ORIENTED, READY]
+  MIDDLE:
+    purpose: assign_execute_transfer_observe_rework_exception
+    states: [ASSIGNED, IN_PROCESS, BLOCKED, QA_HOLD, REWORK, READY_TO_CLOSE]
+  LAST:
+    purpose: validate_accept_commit_reconcile_close
+    states: [VALIDATING, ACCEPTED, REJECTED, COMMITTED, CLOSED, CANCELLED, QUARANTINED]
+
+horizontal_rules:
+  - workflows_are_inventory; agents_are_workers
+  - completed_is_not_verified
+  - agent_self_report_is_not_proof_of_completion
+  - world_or_external_state_beats_transcript
+  - every_material_agent_position_change_gets_a_new_locus
+  - every_workflow_transition_is_recorded_in_the_ledger
+  - reasons_exposed_to_C2_are_operational_reasons_not_private_reasoning
+  - human_authority_can_pause_or_resume_workers
+  - MVP_prefers_simple_http_adapters_over_framework_specific_integrations
+
+mvp_exclusions:
+  - digital_twin_execution
+  - AI_gauntlet
+  - mesh_federation
+  - long_term_memory_backends
+  - full_policy_engine
+  - external_model_execution
+  - autonomous_strategy_reopen
+  - enterprise_SSO
+  - multi_tenant_isolation
+
+future_adapter_points:
+  agent_runtime_adapters:
+    examples: [OpenClaw, Hermes, Codex, Claude_Code, local_agents, n8n, LangGraph, Cayu]
+    contract:
+      - register_agent
+      - heartbeat
+      - report_position
+      - receive_human_control_state
+      - report_artifacts_and_blockers
+  memory_backends:
+    examples: [Graphiti, Mem0, Letta, PAR]
+  durability_backends:
+    examples: [AgentOS, Continuum, HALT, Substrate]
