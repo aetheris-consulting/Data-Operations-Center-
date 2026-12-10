@@ -8,12 +8,17 @@ D.O.C. is an AI-native operational control plane that brings data, human decisio
 
 | Document | Purpose |
 | --- | --- |
+| [Original public overview](archive/original-public-overview.md) | Historical published project description |
 | [Research history and provenance](HISTORY.md) | Recovered development timeline, evidence and gaps |
 | [Reference architecture](SPEC.md) | Consolidated interpretation of the original D.O.C. design |
 | [Reconstructed D.O.C. v3.2](archive/DOC-v3.2-reconstructed.md) | Full recovered retrospective specification |
 | [DOC–OAIS–WEOF v0.1](archive/DOC-OAIS-WEOF-v0.1.md) | May 2026 consolidated working specification |
 | [DOC–OAIS–WEOF v0.2](archive/DOC-OAIS-WEOF-v0.2.md) | Subsequent working revision |
 | [DOC–OAIS–WEOF v0.3](archive/DOC-OAIS-WEOF-v0.3.md) | Simulation Intelligence / S-ELT-VCC expansion |
+| [Prototype X Integrated](archive/Prototype_X_Integrated_v0_1.md) | Conceptual future-system expansion |
+| [MVP README](mvp/README.md) | Historical setup and operational contract |
+| [MVP source lineage](mvp/SOURCE_LINEAGE.md) | Design decisions and architectural inheritance |
+| [Historical build verification](mvp/BUILD_VERIFICATION.md) | Prior test report, not rerun in this archive |
 | [MVP handoff](mvp/ASTRA_HANDOFF.md) | Narrow operational implementation boundary |
 | [MVP architecture manifest](mvp/ARCHITECTURE.yaml) | Recovered technical design |
 | [Governance and compliance](AITX_COMPLIANCE.md) | Reconstructed governance guidance |
@@ -50,6 +55,8 @@ The original two-tier intelligence model pairs smaller specialized models with a
 - [Nexus Relational Topology](https://github.com/aetheris-consulting/Nexus-Relational--Topology)
 
 ## Scope and status
+
+**MVP recovery status:** The accessible source folder did not contain the application or test files needed to run the historical MVP. The preserved README and verification report describe the original build, not a runnable package or new test results. See the separate [Work Control Plane repository](https://github.com/aetheris-consulting/aetheris-work-control-plane) for related implementation work.
 
 Historical source text and later reconstructed specifications are kept distinct. Version numbers are local to their document families. Proposed capabilities, numeric targets, and compliance assertions are research hypotheses or design requirements unless separately validated. The archive does not assert that D.O.C. is deployed, certified, or endorsed by any government or other organization. No license is selected by this consolidation; consult the owner before reuse beyond applicable rights.
 
