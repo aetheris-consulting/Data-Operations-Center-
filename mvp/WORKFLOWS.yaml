@@ -1,0 +1,132 @@
+workflows:
+  workflow_admission:
+    purpose: create a trackable workflow inventory object
+    steps:
+      - receive_intent
+      - run_prework_orientation_0gOg_external_to_this_MVP
+      - create_WTN_and_WID
+      - open_workflow_invoice
+      - create_required_line_items
+      - write_RECEIVED_ledger_event
+      - transition_RECEIVED_to_ORIENTED
+      - transition_ORIENTED_to_READY
+    terminal_state: READY
+
+  agent_registration:
+    purpose: make a worker visible to DOC
+    steps:
+      - create_or_resolve_organization_node
+      - register_agent_identity
+      - set_role_runtime_model_capabilities_authority
+      - record_initial_heartbeat
+      - create_initial_locus
+    terminal_state: IDLE
+
+  work_assignment:
+    purpose: establish custody of a workflow line item
+    steps:
+      - choose_worker
+      - assign_work_item
+      - bind_agent_to_workflow
+      - create_successor_locus
+      - log_CUSTODY_TRANSFER_or_ASSIGNMENT
+      - transition_READY_to_ASSIGNED_if_first_assignment
+    terminal_state: ASSIGNED
+
+  agent_runtime_reporting:
+    purpose: keep DOC synchronized with a running agent without reading chain-of-thought
+    agent_posts:
+      - state
+      - health
+      - current_action
+      - reason
+      - blocker
+      - progress
+      - dependencies
+      - last_artifact
+      - next_transition
+      - workflow_id
+      - work_item_id
+    DOC_actions:
+      - validate_agent_exists
+      - update_heartbeat
+      - create_successor_locus_on_material_change
+      - append_operational_event_to_workflow_ledger
+      - refresh_C2_projection
+
+  workflow_middle_mile:
+    purpose: track work in motion
+    normal_path:
+      - ASSIGNED
+      - IN_PROCESS
+      - QA_HOLD
+      - READY_TO_CLOSE
+    exception_paths:
+      blocked:
+        - IN_PROCESS
+        - BLOCKED
+        - IN_PROCESS
+      rework:
+        - QA_HOLD
+        - REWORK
+        - IN_PROCESS
+      rejected_validation:
+        - VALIDATING
+        - REJECTED
+        - REWORK
+
+  work_item_completion:
+    purpose: separate worker completion claim from independent verification
+    steps:
+      - worker_marks_COMPLETED_with_evidence_reference
+      - ledger_records_COMPLETED
+      - verifier_or_human_marks_VERIFIED
+      - ledger_records_VERIFIED
+    invariant: COMPLETED_does_not_equal_VERIFIED
+
+  last_mile_closeout:
+    purpose: prove delivery and reconcile workflow inventory
+    steps:
+      - transition_READY_TO_CLOSE_to_VALIDATING
+      - validate_line_items_evidence_authority_and_ledger
+      - if_failed_transition_to_REJECTED_or_return_to_REWORK
+      - if_validation_passes_transition_VALIDATING_to_ACCEPTED
+      - transition_ACCEPTED_to_COMMITTED
+      - run_final_WCT_at_close_boundary
+      - if_WCT_passes_transition_COMMITTED_to_CLOSED
+      - stamp_closed_at
+      - generate_final_workflow_invoice
+    close_preconditions:
+      - all_required_line_items_verified
+      - no_blocked_line_items
+      - no_rework_line_items
+      - workflow_state_is_COMMITTED
+      - ledger_hash_chain_valid
+
+  human_control:
+    purpose: let authorized humans supervise workers
+    supported_actions: [PAUSE, RESUME, STOP]
+    steps:
+      - operator_sends_control
+      - DOC_updates_agent_control_state
+      - DOC_logs_control_event_against_current_workflow_when_present
+      - agent_adapter_observes_control_state
+      - runtime_honors_control
+
+  C2_refresh:
+    purpose: build the stakeholder operational picture
+    cadence_seconds: 2
+    data_sources:
+      - organization_nodes
+      - agents
+      - latest_loci
+      - workflows
+      - work_items
+      - ledger_events
+    projections:
+      - executive_metrics
+      - workflow_inventory
+      - organizational_agent_map
+      - exception_queue
+      - selected_agent_detail
+      - selected_workflow_invoice

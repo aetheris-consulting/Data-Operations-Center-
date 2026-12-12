@@ -1,10 +1,54 @@
 # Aetheris Data Operations Center (D.O.C.)
 
+**Current architecture release candidate: v0.4-RC1 — December 12, 2026**  
+Independent Aetheris research and engineering specifications; not a production certification, deployment claim, or agency publication.
+
+DOC is a vendor-independent operational control plane for AI-enabled workforces, workflows, operational evidence and human command and control (C2). **Agents are workers; workflows are inventory.** Adopt DOC independently, or integrate companion architectures through explicit interoperability contracts.
+
+> Build independently. Adopt selectively. Integrate progressively.
+
+## Start here — current specifications
+
+| Document | Purpose |
+| --- | --- |
+| [DOC Core](DOC_Core_v0.4-RC1.md) | Standalone operational control plane; recommended entry point |
+| [Integration architecture](INTEGRATION.md) | Modular adoption profiles and capability boundaries |
+| [Interoperability contracts](contracts/INTEROPERABILITY.md) | Candidate identity, authority, events, verification, commit and closeout semantics |
+| [Integrated master specification](DOC_Integrated_Master_v0.4-RC1.md) | Complete consolidated ecosystem reference and historical source extracts |
+| [Changelog and provenance](CHANGELOG.md) | Recovered decisions, proposed changes, open release gates |
+
+### Independently adoptable companion modules
+
+| Module | Responsibility |
+| --- | --- |
+| [WEOF](modules/01_WEOF.md) | Workflow movement, governance and completion |
+| [OAIS / AHA](modules/02_OAIS_AHA.md) | Orientation and bounded runtime harness |
+| [Governance](modules/03_GOVERNANCE.md) | SC-MCP, AITX, ECAS and MENTOR |
+| [AI Blackboard](modules/04_BLACKBOARD.md) | Relational state and worker/verifier coordination |
+| [Simulation Intelligence](modules/05_SIMULATION.md) | Digital twins and S-ELT-VCC |
+| [Knowledge and evidence](modules/06_KNOWLEDGE.md) | AI Gauntlet, UMSS, Gate 8 and workflow knowledge |
+| [ACIM-E](modules/07_ACIM_E.md) | Enterprise implementation and benchmarks |
+| [Organizational intelligence](modules/08_ORGANIZATIONAL_INTELLIGENCE.md) | Company Brain, FOIA/F²OIA, Influence Cartography |
+| [Prototype X](modules/09_PROTOTYPE_X.md) | Experimental future architecture |
+
+No companion implementation is mandatory by brand. Equivalent interfaces may be used, but required safety, authority and verification functions cannot be omitted.
+
+### Implementation and validation
+
+- [MVP architecture manifest](implementation/ARCHITECTURE.yaml) · [Workflow manifest](implementation/WORKFLOWS.yaml) · [Engineering handoff](implementation/ASTRA_HANDOFF.md) · [Source lineage](implementation/SOURCE_LINEAGE.md) · [Historical verification](implementation/BUILD_VERIFICATION.md).
+- [Aetheris Work Control Plane](https://github.com/aetheris-consulting/aetheris-work-control-plane) is the related implementation repository.
+
+RC1 is published for review, not ratified as a final standard. The source changelog describes its prepublication drafting status. No application or tests were newly run for this documentation update. The historical archive is retained below. No license change is made.
+
+---
+
+## Historical archive and reference material
+
 **Research lineage:** November 2025 onward • **Archive consolidation:** December 10, 2026 • **Status:** documentation and research specifications; not a production certification.
 
 D.O.C. is an AI-native operational control plane that brings data, human decision-making, AI workers, workflows, governance, telemetry, and operational improvement into a common environment. The original concept unifies functions historically distributed across IT, security, logistics and business operations.
 
-## Start here
+### Historical document index
 
 | Document | Purpose |
 | --- | --- |
